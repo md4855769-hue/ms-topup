@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS TOPUP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b0b18;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#17132b;padding:20px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #773dff;
+}
+.logo{font-size:24px;font-weight:bold;color:#b58aff}
+.hero{text-align:center;padding:30px 15px}
+.hero h1{color:#c29cff;font-size:30px}
+.hero p{color:#bbb}
+.container{padding:15px;max-width:650px;margin:auto}
+h2{font-size:20px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.item{
+ background:#19182d;border:1px solid #483477;
+ padding:20px 10px;border-radius:14px;
+ text-align:center;cursor:pointer;
+}
+.item.selected{border:2px solid #b58aff;background:#292044}
+.item b{display:block;font-size:17px;margin:8px}
+.item span{color:#c29cff;font-size:13px}
+input,select{
+ width:100%;padding:15px;margin:9px 0;
+ border:1px solid #514078;border-radius:9px;
+ background:#19182d;color:white;font-size:15px;
+}
+button{
+ width:100%;padding:15px;border:0;
+ border-radius:10px;background:#873fff;
+ color:white;font-weight:bold;font-size:16px;
+ margin-top:12px;
+}
+.note{color:#aaa;font-size:12px;text-align:center}
+footer{text-align:center;padding:25px;color:#888}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">💎 MS TOPUP</div>
+ <span>Free Fire Store</span>
+</header>
+
+<div class="hero">
+ <h1>MS TOPUP</h1>
+ <p>আপনার পছন্দের টপ-আপ এখন সহজেই!</p>
+</div>
+
+<div class="container">
+ <h2>🎮 সার্ভিস নির্বাচন করুন</h2>
+ <div class="grid" id="services">
+  <div class="item selected" onclick="choose(this,'Diamond')">💎<b>Diamond</b><span>Diamond Top Up</span></div>
+  <div class="item" onclick="choose(this,'Monthly')">📅<b>Monthly</b><span>Monthly Membership</span></div>
+  <div class="item" onclick="choose(this,'Weekly')">📅<b>Weekly</b><span>Weekly Membership</span></div>
+  <div class="item" onclick="choose(this,'Weekly Lite')">⚡<b>Weekly Lite</b><span>Weekly Lite</span></div>
+  <div class="item" onclick="choose(this,'Level Up Pass')">🎟️<b>Level Up Pass</b><span>Level Up</span></div>
+  <div class="item" onclick="choose(this,'Guild Bot')">🛡️<b>Guild Bot</b><span>Guild Service</span></div>
+  <div class="item" onclick="choose(this,'Like')">❤️<b>Like</b><span>Like Service</span></div>
+  <div class="item" onclick="choose(this,'Indonesia Server')">🇮🇩<b>Indonesia</b><span>Indonesia Server</span></div>
+ </div>
+
+ <h2>👤 Player Information</h2>
+ <input id="player" placeholder="Free Fire Player ID">
+
+ <h2>📦 Package</h2>
+ <select id="package">
+  <option>প্যাকেজ নির্বাচন করুন</option>
+  <option>25 Diamonds</option>
+  <option>50 Diamonds</option>
+  <option>115 Diamonds</option>
+  <option>240 Diamonds</option>
+  <option>Monthly</option>
+  <option>Weekly</option>
+  <option>Weekly Lite</option>
+  <option>Level Up Pass</option>
+ </select>
+
+ <h2>💳 Payment Method</h2>
+ <select id="payment">
+  <option>bKash</option>
+  <option>Nagad</option>
+ </select>
+
+ <button onclick="order()">অর্ডার করুন</button>
+ <p class="note">এটি প্রাথমিক ডেমো। এখনো পেমেন্ট বা ডায়মন্ড ডেলিভারি চালু নেই।</p>
+ <div id="result"></div>
+</div>
+
+<footer>© 2026 MS TOPUP | All Rights Reserved</footer>
+
+<script>
+let service='Diamond';
+
+function choose(el,name){
+ service=name;
+ document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+}
+
+function order(){
+ const player=document.getElementById('player').value.trim();
+ const pack=document.getElementById('package').value;
+ const payment=document.getElementById('payment').value;
+
+ if(!player){
+  alert('Player ID লিখুন');
+  return;
+ }
+ if(pack==='প্যাকেজ নির্বাচন করুন'){
+  alert('প্যাকেজ নির্বাচন করুন');
+  return;
+ }
+
+ document.getElementById('result').innerHTML=
+ '<p style="background:#201a38;padding:15px;border-radius:10px">অর্ডারের তথ্য প্রস্তুত হয়েছে।<br>Service: '+service+
+ '<br>Player ID: '+player+
+ '<br>Package: '+pack+
+ '<br>Payment: '+payment+
+ '<br><br>এটি শুধু ডেমো অর্ডার। কোনো টাকা পাঠাবেন না।</p>';
+}
+</script>
+</body>
+</html>
